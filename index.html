@@ -3,21 +3,28 @@
 
 <head>
   <meta charset="utf-8">
-  <title>Musueem</title>
-  <meta name="description" content="Musueem">
+  <title>Museo de la Fiesta de la Mama Negra</title>
+  <meta name="description" content="Museo Virtual VR de la Fiesta de la Mama Negra">
   <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 </head>
 
 <body>
-  <a-scene renderer="antialias: false; colorManagement: true;" webxr="referenceSpaceType: local-floor; requiredFeatures: local-floor; optionalFeatures: ;">
+  <a-scene renderer="antialias: false; colorManagement: true;"
+    webxr="referenceSpaceType: local-floor; requiredFeatures: local-floor; optionalFeatures: ;"
+    cursor="rayOrigin: mouse" raycaster="objects: .clickable; far: 5">
     <!-- <a-scene> -->
     <a-assets>
       <!-- <frames> -->
-      <a-mixin id="frame1" geometry="primitive: plane;width:2;height:2;" material="src: url(img/1.jpg);"></a-mixin>
-      <a-mixin id="frame2" geometry="primitive: plane;width:2;height:2;" material="src: url(img/3.jpg);"></a-mixin>
-      <a-mixin id="frame3" geometry="primitive: plane;" material="src: url(img/1.jpg);"></a-mixin>
-      <a-mixin id="frame4" geometry="primitive: plane;" material="src: url(img/3.jpg);"></a-mixin>
-      <a-mixin id="frame5" geometry="primitive: plane;" material="src: url(img/frame5.jpg);"></a-mixin>
+      <a-mixin id="frame1" geometry="primitive: plane;width:2;height:2;"
+        material="src: url(img/mamanegra.jpg);"></a-mixin>
+      <a-mixin id="frame2" geometry="primitive: plane;width:2;height:2;"
+        material="src: url(img/angeldelaestrella.jpg);"></a-mixin>
+      <a-mixin id="frame3" geometry="primitive: plane;width:1.4;height:1.4;"
+        material="src: url(img/reymoro.jpg);"></a-mixin>
+      <a-mixin id="frame4" geometry="primitive: plane;width:1.4;height:1.4;"
+        material="src: url(img/abanderado.jpg);"></a-mixin>
+      <a-mixin id="frame5" geometry="primitive: plane;width:1.4;height:1.4;"
+        material="src: url(img/capitan.jpg);"></a-mixin>
       <!-- <frames> -->
       <!-- <Components> -->
       <a-mixin id="back-plane" geometry="primitive: plane;" material="side: back"></a-mixin>
@@ -51,17 +58,22 @@
     <a-entity id="rig" position="0 2.5 12" vr-locomotion="speed: 3.5; turnSpeed: 1.5">
       <a-entity id="player" camera look-controls wasd-controls="acceleration: 30" position="0 1.6 0">
       </a-entity>
-      <a-entity tracked-controls="hand: left">
+      <a-entity id="ctrl-left" tracked-controls="hand: left"
+        raycaster="objects: .clickable; far: 5; showLine: true; lineColor: #f5d76e; lineOpacity: 0.75">
         <a-box color="#4CC3D9" width="0.04" height="0.04" depth="0.12"></a-box>
       </a-entity>
-      <a-entity tracked-controls="hand: right">
+      <a-entity id="ctrl-right" tracked-controls="hand: right"
+        raycaster="objects: .clickable; far: 5; showLine: true; lineColor: #f5d76e; lineOpacity: 0.75">
         <a-box color="#4CC3D9" width="0.04" height="0.04" depth="0.12"></a-box>
       </a-entity>
-      <a-entity id="furelise" position="0 0 0" sound="src: url(sounds/FurElise.mp3);"></a-entity>
+      <a-entity id="furelise" position="0 0 0"></a-entity>
     </a-entity>
 
-    <a-entity obj-model="obj: url(obj/penguin.obj); mtl: url(obj/penguin.mtl);" id="Tux" position="0 2.5 5"
-      rotation="0 0 0"></a-entity>
+    <!-- Personaje guía 3D: El Loero -->
+    <a-entity loero-guide id="Tux" position="0 2.5 7.4" rotation="0 0 0"></a-entity>
+
+    <!-- Modal 3D inmersivo para leer descripciones de cerca en VR y escritorio -->
+    <a-entity id="vr-modal" vr-modal visible="false"></a-entity>
 
     <a-entity id="museum">
       <a-entity id="light" light="type: ambient; color: #777;"></a-entity>
@@ -87,10 +99,9 @@
           <a-entity class="the-right-side-wall" mixin="box" geometry="height:8;width:20;" rotation="0 90 0"
             position="14.5 5 0" static-body>
             <a-entity mixin="back-plane wallpainting1" geometry="width:20;height:6" position="0 0 -0.51">
-              <a-entity id="img3" mixin="frame1" material="side: back" position="-7 0 -0.01"></a-entity>
-              <a-entity id="img4" mixin="frame2" material="side: back" position="-3 0 -0.01"></a-entity>
-              <a-entity id="img5" mixin="frame3" material="side: back" position="2.5 2 -0.01"></a-entity>
-              <a-entity id="img6" mixin="frame4" material="side: back" position="6.5 2 -0.01"></a-entity>
+              <!-- Panel informativo derecho del vestíbulo -->
+              <a-entity rotation="0 180 0" position="-4.8 0.1 -0.02"
+                museum-plaque="title: Interculturalidad y Patrimonio; desc: Esta fiesta mezcla costumbres indígenas, españolas y afroecuatorianas. En 2005 fue declarada Patrimonio Cultural del Ecuador. Recorre las 4 salas y sube al segundo piso. (Clic para leer más); detail: La Fiesta de la Mama Negra es uno de los mejores ejemplos de interculturalidad en el Ecuador porque reúne música, bailes, ropa y creencias de tres culturas: indígena, española y afroecuatoriana. Gracias a su importancia para la identidad de Latacunga y del país, en el año 2005 fue declarada Patrimonio Cultural Inmaterial del Ecuador. En este museo puedes recorrer las 4 salas de la planta baja y subir al segundo piso para conocer a cada uno de los 5 personajes principales.; width: 4.6; height: 2.0"></a-entity>
             </a-entity>
             <a-entity mixin="bricks1 front-plane" geometry="width:20;height:7;" position="0 0.5 0.5">
             </a-entity>
@@ -101,12 +112,15 @@
           <a-entity id="the-left-side-wall" mixin="box" geometry="height:6;width:20;" rotation="0 90 0"
             position="-14.5 5 0" static-body>
             <a-entity mixin="wallpainting1 front-plane" geometry="width:20;height:6" position="0 0 0.51">
-              <a-entity id="img1" mixin="frame1" position="-7 0 0.01"></a-entity>
-              <a-entity id="img2" mixin="frame2" position="-3 0 0.01"></a-entity>
-              <a-entity id="img7" mixin="frame3" position="3 -1 0.01"></a-entity>
-              <a-entity id="img8" mixin="frame4" position="7 -1 0.01"></a-entity>
-              <a-entity mixin="frame5" position="2.5 2 0.01"></a-entity>
-              <a-entity mixin="frame3" position="6.5 2 0.01"></a-entity>
+              <!-- Panel informativo izquierdo del vestíbulo -->
+              <a-entity position="-4.8 0.1 0.02"
+                museum-plaque="title: Historia de la Mama Negra; desc: Nació en Latacunga después de la erupción del volcán Cotopaxi en 1742, como agradecimiento a la Virgen de la Merced por proteger a la ciudad. (Clic para leer más); detail: La Fiesta de la Mama Negra nació en Latacunga tras la fuerte erupción del volcán Cotopaxi en 1742. Los habitantes pidieron ayuda a la Virgen de la Merced y, al salvarse la ciudad, prometieron hacerle una gran fiesta cada año en agradecimiento. Con el paso del tiempo se sumaron personajes, música de banda de pueblo, bailes y comida típica. Hoy se celebra en septiembre, organizada por los mercados, y en noviembre por las fiestas de independencia de Latacunga.; width: 4.6; height: 2.0"></a-entity>
+              <!-- Ficha lateral dentro de Sala 1 (Ángel de la Estrella) -->
+              <a-entity position="5.0 -1.2 0.02"
+                museum-plaque="title: Vestimenta y Símbolos; desc: Usa un traje blanco con bordados dorados, alas grandes en la espalda y una corona con una estrella brillante. Desfila montado en un caballo adornado. (Clic para leer más); detail: El Ángel de la Estrella viste una túnica blanca muy elegante, decorada con hilos dorados y encajes. Lleva dos alas grandes que simbolizan protección, un bastón o cetro en la mano y una corona con una estrella dorada en el centro. Durante el desfile recorre las calles montado en un caballo adornado con cintas de colores y flores.; width: 3.4; height: 1.35"></a-entity>
+              <!-- Panel cultural en el Segundo Piso (pared izquierda) -->
+              <a-entity position="5.0 1.55 0.02"
+                museum-plaque="title: Gastronomía de Latacunga; desc: Durante la fiesta se disfrutan platos típicos como chugchucaras, allullas con queso de hoja y chicha de jora. (Clic para leer más); detail: La comida típica es parte esencial de la Fiesta de la Mama Negra. Quienes visitan Latacunga disfrutan de las famosas chugchucaras (carne de cerdo frita con mote, papas, maduro, empanadas y cuero), las tradicionales allullas recién horneadas con queso de hoja, y bebidas típicas como la chicha de jora que se comparte con alegría entre vecinos y turistas.; width: 3.6; height: 1.5"></a-entity>
             </a-entity>
             <a-entity mixin="bricks1 back-plane" geometry="width:20;height:7" position="0 0.5 -0.5">
             </a-entity>
@@ -116,19 +130,48 @@
           </a-entity>
           <a-entity id="the-back-wall" mixin="box" geometry="height:6;width:30;" position="0 5 -9.5" static-body>
             <a-entity mixin="wallpainting1 front-plane" geometry="width:30;height:6" position="0 0 0.5">
-              <a-entity id="img9" mixin="frame3" position="-12.5 -1 0.01"></a-entity>
-              <a-entity id="img10" mixin="frame4" position="-10.5 -1 0.01"></a-entity>
-              <a-entity mixin="frame5" position="-6.25 -1 0.01"></a-entity>
-              <a-entity mixin="frame3" position="-4.25 -1 0.01"></a-entity>
-              <a-entity mixin="frame4" position="-0.25 -1 0.01"></a-entity>
-              <a-entity mixin="frame5" position="1.75 -1 0.01"></a-entity>
-              <a-entity mixin="frame3" position="6 -1 0.01"></a-entity>
-              <a-entity mixin="frame4" position="8 -1 0.01"></a-entity>
-              <a-entity mixin="frame5" position="-12.5 2 0.01"></a-entity>
-              <a-entity mixin="frame3" position="-6.5 2 0.01"></a-entity>
-              <a-entity mixin="frame4" id="img13" position="-0.5 2 0.01"></a-entity>
-              <a-entity mixin="frame5" id="img14" position="5.5 2 0.01"></a-entity>
-              <a-entity mixin="frame3" id="img15" position="11.5 2 0.01"></a-entity>
+              <!-- Sala 1 (Planta Baja): El Ángel de la Estrella -->
+              <a-entity id="img1" mixin="frame2" geometry="width:1.45;height:1.45;"
+                gold-frame="width: 1.45; height: 1.45; thickness: 0.09" position="-11.4 -0.92 0.02">
+                <a-entity position="0 -1.16 0.03"
+                  museum-plaque="title: El Ángel de la Estrella; desc: Abre la parte religiosa de la fiesta montado a caballo, vestido de blanco con alas y estrella dorada. (Clic para leer más); img: img/angeldelaestrella.jpg; detail: El Ángel de la Estrella representa la fe y el agradecimiento del pueblo de Latacunga. Recorre las calles montado en un caballo adornado, vestido de blanco con alas grandes y una estrella dorada en su cabeza. En varias paradas del desfile dice poemas y versos cortos, llamados loas, dedicados a la Virgen de la Merced para pedir paz, salud y protección para todas las familias.; width: 2.4; height: 0.58"></a-entity>
+              </a-entity>
+
+              <!-- Sala 2 (Planta Baja): El Rey Moro -->
+              <a-entity id="img2" mixin="frame3" geometry="width:1.45;height:1.45;"
+                gold-frame="width: 1.45; height: 1.45; thickness: 0.09" position="-5.22 -0.92 0.02">
+                <a-entity position="0 -1.16 0.03"
+                  museum-plaque="title: El Rey Moro; desc: Representa a un rey antiguo y a la unión de culturas. Lleva capa bordada, corona dorada y bastón real. (Clic para leer más); img: img/reymoro.jpg; detail: El Rey Moro recuerda las historias antiguas traídas desde España y cómo se mezclaron con las tradiciones locales de Latacunga. Viste una capa larga muy llamativa con bordados dorados, una corona brillante y un bastón o cetro en la mano. Acompaña todo el recorrido saludando con respeto y alegría a la gente que mira el desfile.; width: 2.4; height: 0.58"></a-entity>
+              </a-entity>
+
+              <!-- Sala 3 (Planta Baja): El Abanderado -->
+              <a-entity id="img3" mixin="frame4" geometry="width:1.45;height:1.45;"
+                gold-frame="width: 1.45; height: 1.45; thickness: 0.09" position="0.97 -0.92 0.02">
+                <a-entity position="0 -1.16 0.03"
+                  museum-plaque="title: El Abanderado; desc: Lleva y hace flamear la bandera multicolor (wiphala) al ritmo de la música, mostrando unión y orgullo. (Clic para leer más); img: img/abanderado.jpg; detail: El Abanderado es uno de los personajes más alegres y admirados del desfile. Viste un traje elegante de gala y lleva una gran bandera de colores llamada wiphala, que representa a los pueblos andinos y la unión de culturas. Durante el recorrido realiza movimientos y giros con la bandera al ritmo de la banda de pueblo para animar a todo el público.; width: 2.4; height: 0.58"></a-entity>
+              </a-entity>
+
+              <!-- Sala 4 (Planta Baja): El Capitán -->
+              <a-entity id="img4" mixin="frame5" geometry="width:1.45;height:1.45;"
+                gold-frame="width: 1.45; height: 1.45; thickness: 0.09" position="7.16 -0.92 0.02">
+                <a-entity position="0 -1.16 0.03"
+                  museum-plaque="title: El Capitán; desc: Es el jefe que dirige y organiza el desfile. Viste uniforme de gala, banda de colores y espada en mano. (Clic para leer más); img: img/capitan.jpg; detail: El Capitán cumple el papel de líder y organizador de la comparsa. Viste un uniforme elegante con adornos dorados, gorra militar, banda de colores y lleva una espada o sable en la mano. Su tarea es guiar el paso de los demás personajes, mantener el orden durante el desfile y saludar con entusiasmo a la ciudad de Latacunga.; width: 2.4; height: 0.58"></a-entity>
+              </a-entity>
+
+              <!-- Segundo Piso (Mezzanine - Sala Principal): La Mama Negra con placa debajo y 2 paneles laterales -->
+              <a-entity id="img13" mixin="frame1" geometry="width:1.8;height:1.8;"
+                gold-frame="width: 1.8; height: 1.8; thickness: 0.1" position="-1.875 1.85 0.02">
+                <a-entity position="0 -1.36 0.03"
+                  museum-plaque="title: La Mama Negra; desc: Es el personaje principal de la fiesta de Latacunga. Representa la fe en la Virgen de la Merced y la unión de culturas. (Clic para leer más); img: img/mamanegra.jpg; detail: La Mama Negra es el personaje central y más querido de toda la fiesta. Tradicionalmente es representada por un hombre con el rostro pintado de negro, vestido con ropa femenina muy colorida y elegante. Lleva en sus brazos a su pequeña hija llamada Baltazara, saluda con alegría a los visitantes y simboliza el agradecimiento a la Virgen de la Merced y el orgullo cultural de Latacunga.; width: 2.8; height: 0.68"></a-entity>
+              </a-entity>
+              <a-entity position="-7.6 1.55 0.02"
+                museum-plaque="title: Vestimenta Tradicional; desc: Usa faldas largas de colores, blusa bordada, pañolones con flecos y collares. Lleva a su hija Baltazara, un pañuelo y una botella para saludar. (Clic para leer más); detail: La vestimenta de La Mama Negra es muy llamativa y colorida: lleva varias faldas amplias y bordadas (polleras), una blusa adornada, pañolones grandes con flecos sobre los hombros, aretes, collares y sombrero. En un brazo carga a su muñeca llamada Baltazara, y con la otra mano saluda al público con un pañuelo o brinda con una botella adornada durante todo el recorrido.; width: 3.6; height: 1.5"></a-entity>
+              <a-entity position="3.85 1.55 0.02"
+                museum-plaque="title: Septiembre y Noviembre; desc: Se celebra dos veces al año en Latacunga: en septiembre por la Virgen de la Merced y en noviembre por la independencia de la ciudad. (Clic para leer más); detail: En Latacunga la Fiesta de la Mama Negra se celebra en dos fechas muy especiales cada año. La primera es en septiembre, organizada con mucha fe por las vendedoras de los mercados en honor a la Virgen de la Merced. La segunda es en noviembre, organizada por el municipio y los barrios para celebrar la independencia de Latacunga con grandes desfiles, música y turistas de todo el país.; width: 3.6; height: 1.5"></a-entity>
+              <a-entity position="-12.0 1.55 0.02"
+                museum-plaque="title: Música y Bandas; desc: Las bandas de pueblo alegran todo el desfile con trompetas, bombos, platillos y ritmos tradicionales ecuatorianos. (Clic para leer más); detail: La música nunca falta en la Mama Negra. Decenas de bandas de pueblo acompañan a cada comparsa tocando sanjuanitos, pasacalles y albazos con trompetas, saxofones, bombos y platillos. Su ritmo contagioso hace bailar tanto a los personajes como a las familias y visitantes en las calles de Latacunga.; width: 3.4; height: 1.5"></a-entity>
+              <a-entity position="8.2 1.55 0.02"
+                museum-plaque="title: Otros Personajes; desc: Además de los 5 principales, desfilan Los Huacos, Las Camisonas, Los Ashangueros, Los Yumbos y Los Loeros. (Clic para leer más); detail: La comparsa se llena de vida gracias a muchos otros personajes tradicionales: Los Huacos (curanderos que limpian con plantas y licor), Las Camisonas (que bailan y abren paso entre el público), Los Ashangueros (que cargan sobre su espalda ofrendas de comida típica), Los Yumbos y Los Loeros, quienes recitan versos divertidos durante todo el camino.; width: 3.5; height: 1.5"></a-entity>
             </a-entity>
             <a-entity mixin="bricks1 back-plane" geometry="width:30;height:7" position="0 0.5 -0.5">
             </a-entity>
@@ -157,6 +200,8 @@
             <a-entity mixin="window" geometry="primitive:box;height:6;width:12;" position="-9 5 10"
               static-body></a-entity>
             <a-entity mixin="bricks4 front-plane" geometry="width:28;height:1" position="0 8.5 10">
+              <a-entity position="0 0 0.05"
+                museum-plaque="title: MUSEO DE LA FIESTA DE LA MAMA NEGRA; desc: Latacunga - Ecuador  |  Los 5 Personajes Principales; width: 6.5; height: 1.1"></a-entity>
             </a-entity>
           </a-entity>
           <a-entity id="roof" mixin="box" geometry="height:20;width:30;" rotation="90 0 0" position="0 8.5 0"
@@ -200,7 +245,10 @@
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="-13.3775 3.5 -0.5" static-body></a-entity>
                 <a-entity mixin="wallpainting4" geometry="primitive:box;height:0.375;width:2.6975000000000002;"
-                  position="-11.40625 4.8125 -0.5" static-body></a-entity>
+                  position="-11.40625 4.8125 -0.5" static-body>
+                  <a-entity position="0 0 0.52"
+                    museum-plaque="title: SALA 1: ÁNGEL DE LA ESTRELLA; width: 2.5; height: 0.32"></a-entity>
+                </a-entity>
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="-9.434999999999999 3.5 -0.5" static-body></a-entity>
               </a-entity>
@@ -209,24 +257,26 @@
               <a-entity class="the-side-wall" mixin="box wallpainting2" geometry="height:3;width:10;" rotation="0 90 0"
                 position="-8.3125 3.5 -5" static-body>
                 <a-entity mixin="wallpainting2 front-plane" geometry="width:10;height:3" position="0 0 0.5">
-                  <a-entity id="img11" mixin="frame3" position="-1.5 0.5 0.01"></a-entity>
-                  <a-entity id="img12" mixin="frame4" position="1.5 0.5 0.01"></a-entity>
+                  <!-- Sala 2 (El Rey Moro) - pared izquierda -->
+                  <a-entity position="0 0.2 0.02"
+                    museum-plaque="title: Vestimenta y Símbolos; desc: Lleva una capa larga con bordados dorados, una corona brillante en la cabeza y un bastón real en la mano. (Clic para leer más); detail: El traje del Rey Moro destaca por sus colores intensos y sus detalles brillantes. Usa una capa larga de tela elegante decorada con bordados dorados, una corona real que muestra su importancia en la fiesta y un bastón o cetro con el que saluda a los asistentes durante todo el desfile.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="wallpainting2 back-plane" geometry="width:10;height:3" position="0 0 -0.5">
-                  <a-entity mixin="frame5" material="side: back" position="-1.5 0.5 -0.01"></a-entity>
-                  <a-entity mixin="frame3" material="side: back" position="1.5 0.5 -0.01"></a-entity>
+                  <!-- Sala 1 (Ángel de la Estrella) - pared derecha -->
+                  <a-entity position="0 0.2 -0.02" rotation="0 180 0"
+                    museum-plaque="title: Rol en la Comparsa; desc: Es quien recita versos y oraciones alegres a la Virgen de la Merced, pidiendo bendiciones y protección para Latacunga. (Clic para leer más); detail: Dentro de la comparsa, el Ángel de la Estrella es el encargado de abrir la parte espiritual del desfile. Se detiene en distintos puntos del recorrido para recitar versos llenos de fe y cariño dedicados a la Virgen de la Merced, recordando a todos el motivo religioso por el que comenzó esta tradición.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="wallpainting3 back-plane" geometry="width:1;height:3" position="-5 0 0"
-                  rotation="0 90 0">
-                  <a-entity mixin="frame5" geometry="width:1.5;height:1.5" material="side: back"
-                    position="0 0.5 -0.01"></a-entity>
-                </a-entity>
+                  rotation="0 90 0"></a-entity>
               </a-entity>
               <a-entity id="door">
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="-7.1899999999999995 3.5 -0.5" static-body></a-entity>
                 <a-entity mixin="wallpainting4" geometry="primitive:box;height:0.375;width:2.6975000000000002;"
-                  position="-5.218749999999999 4.8125 -0.5" static-body></a-entity>
+                  position="-5.218749999999999 4.8125 -0.5" static-body>
+                  <a-entity position="0 0 0.52"
+                    museum-plaque="title: SALA 2: EL REY MORO; width: 2.5; height: 0.32"></a-entity>
+                </a-entity>
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="-3.2474999999999987 3.5 -0.5" static-body></a-entity>
               </a-entity>
@@ -235,24 +285,26 @@
               <a-entity class="the-side-wall" mixin="box" geometry="height:3;width:10;" rotation="0 90 0"
                 position="-2.125 3.5 -5" static-body>
                 <a-entity mixin="wallpainting2 front-plane" geometry="width:10;height:3" position="0 0 0.5">
-                  <a-entity mixin="frame3" position="-1.5 0.5 0.01"></a-entity>
-                  <a-entity mixin="frame4" position="1.5 0.5 0.01"></a-entity>
+                  <!-- Sala 3 (El Abanderado) - pared izquierda -->
+                  <a-entity position="0 0.2 0.02"
+                    museum-plaque="title: Vestimenta y Símbolos; desc: Usa un traje elegante de gala, sombrero con plumas y lleva la bandera de muchos colores llamada wiphala. (Clic para leer más); detail: El Abanderado se reconoce fácilmente por su uniforme elegante de gala con adornos dorados y su sombrero decorado con plumas. Su símbolo más importante es la gran bandera de colores o wiphala, que representa la unión, el respeto y la riqueza de las culturas que conviven en el Ecuador.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="wallpainting2 back-plane" geometry="width:10;height:3" position="0 0 -0.5">
-                  <a-entity mixin="frame5" material="side: back" position="-1.5 0.5 -0.01"></a-entity>
-                  <a-entity mixin="frame3" material="side: back" position="1.5 0.5 -0.01"></a-entity>
+                  <!-- Sala 2 (El Rey Moro) - pared derecha -->
+                  <a-entity position="0 0.2 -0.02" rotation="0 180 0"
+                    museum-plaque="title: Rol en la Comparsa; desc: Representa el respeto, la elegancia y la unión de tradiciones. Recorre las calles saludando a las familias con su grupo. (Clic para leer más); detail: En el desfile, el Rey Moro representa la unión de distintas culturas a lo largo de la historia. Camina o cabalga junto a sus acompañantes saludando con mucha amabilidad al público, regalando dulces o recuerdos y demostrando que la fiesta es un espacio de encuentro para toda la comunidad.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="wallpainting3 back-plane" geometry="width:1;height:3" rotation="0 90 0"
-                  position="-5 0 0">
-                  <a-entity mixin="frame5" geometry="width:1.5;height:1.5" material="side: back"
-                    position="0 0.5 -0.01"></a-entity>
-                </a-entity>
+                  position="-5 0 0"></a-entity>
               </a-entity>
               <a-entity id="door">
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="-1.0024999999999995 3.5 -0.5" static-body></a-entity>
                 <a-entity mixin="wallpainting4" geometry="primitive:box;height:0.375;width:2.6975000000000002;"
-                  position="0.96875 4.8125 -0.5" static-body></a-entity>
+                  position="0.96875 4.8125 -0.5" static-body>
+                  <a-entity position="0 0 0.52"
+                    museum-plaque="title: SALA 3: EL ABANDERADO; width: 2.5; height: 0.32"></a-entity>
+                </a-entity>
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="2.9399999999999995 3.5 -0.5" static-body></a-entity>
               </a-entity>
@@ -261,25 +313,27 @@
               <a-entity class="the-side-wall" mixin="box" geometry="height:3;width:10;" rotation="0 90 0"
                 position="4.0625 3.5 -5">
                 <a-entity mixin="wallpainting2 front-plane" geometry="width:10;height:3" position="0 0 0.5">
-                  <a-entity mixin="frame3" position="-1.5 0.5 0.01"></a-entity>
-                  <a-entity mixin="frame4" position="1.5 0.5 0.01"></a-entity>
+                  <!-- Sala 4 (El Capitán) - pared izquierda -->
+                  <a-entity position="0 0.2 0.02"
+                    museum-plaque="title: Vestimenta y Símbolos; desc: Viste un uniforme elegante con detalles dorados, gorra militar, banda tricolor y lleva una espada en la mano. (Clic para leer más); detail: El Capitán viste un uniforme de gala inspirado en los trajes militares antiguos, con botones y adornos dorados, una banda cruzada en el pecho y una gorra elegante. En su mano lleva una espada o sable que levanta para saludar al público y dar señales de inicio a su grupo durante el desfile.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="back-plane wallpainting2" geometry="width:10;height:3" position="0 0 -0.5">
-                  <a-entity mixin="frame5" material="side: back" position="-1.5 0.5 -0.01"></a-entity>
-                  <a-entity mixin="frame3" material="side: back" position="1.5 0.5 -0.01"></a-entity>
+                  <!-- Sala 3 (El Abanderado) - pared derecha -->
+                  <a-entity position="0 0.2 -0.02" rotation="0 180 0"
+                    museum-plaque="title: Rol en la Comparsa; desc: Baila y hace giros con la bandera al ritmo de la banda de pueblo, contagiando alegría a toda la gente. (Clic para leer más); detail: El Abanderado cumple una de las partes más vistosas de la fiesta: al son de la banda de pueblo, hace bailar y girar la gran bandera de colores por encima de los asistentes. La gente aplaude sus movimientos porque simbolizan la energía, la alegría y el orgullo de celebrar juntos en Latacunga.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="back-plane wallpainting4" geometry="width:1;height:3" rotation="0 90 0"
-                  position="-5 0 0">
-                  <a-entity mixin="frame5" geometry="width:1.5;height:1.5" material="side: back"
-                    position="0 0.5 -0.01"></a-entity>
-                </a-entity>
+                  position="-5 0 0"></a-entity>
               </a-entity>
 
               <a-entity id="door">
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="5.1850000000000005 3.5 -0.5" static-body></a-entity>
                 <a-entity mixin="wallpainting4" geometry="primitive:box;height:0.375;width:2.6975000000000002;"
-                  position="7.156250000000002 4.8125 -0.5" static-body></a-entity>
+                  position="7.156250000000002 4.8125 -0.5" static-body>
+                  <a-entity position="0 0 0.52"
+                    museum-plaque="title: SALA 4: EL CAPITÁN; width: 2.5; height: 0.32"></a-entity>
+                </a-entity>
                 <a-entity mixin="wallpainting3" geometry="primitive:box;height:3;width:1.2449999999999999;"
                   position="9.127500000000003 3.5 -0.5" static-body></a-entity>
               </a-entity>
@@ -288,8 +342,9 @@
                 position="10.25 3.5 -5">
                 <a-entity mixin="wallpainting2 front-plane" geometry="width:10;height:3" position="0 0 0.5"></a-entity>
                 <a-entity mixin="wallpainting2 back-plane" geometry="width:10;height:3" position="0 0 -0.5">
-                  <a-entity mixin="frame3" material="side: back" position="-1.5 0.5 -0.01"></a-entity>
-                  <a-entity mixin="frame4" material="side: back" position="1.5 0.5 -0.01"></a-entity>
+                  <!-- Sala 4 (El Capitán) - pared derecha -->
+                  <a-entity position="0 0.2 -0.02" rotation="0 180 0"
+                    museum-plaque="title: Rol en la Comparsa; desc: Dirige y ordena el paso de los grupos participantes para que todo el desfile avance con alegría y respeto. (Clic para leer más); detail: Dentro de la fiesta, el Capitán se encarga de organizar y guiar a los participantes de su grupo. Marca el ritmo de avance por las calles, saluda a las autoridades y a las familias espectadoras, y ayuda a que toda la comparsa mantenga el orden sin perder el ambiente alegre de la celebración.; width: 3.4; height: 1.35"></a-entity>
                 </a-entity>
                 <a-entity mixin="wallpainting3 back-plane" geometry="width:1;height:3" rotation="0 90 0"
                   position="-5 0 0"></a-entity>
@@ -297,27 +352,121 @@
             </a-entity>
           </a-entity>
 
+          <!-- MOBILIARIO, ALFOMBRA, PEDESTAL CENTRAL, PLANTAS Y GUIRNALDAS -->
+          <a-entity id="decoracion-museo">
+            <!-- Alfombra roja guía con bordes dorados (Planta Baja) -->
+            <a-plane position="0 2.515 5.3" rotation="-90 0 0" width="2.4" height="7.6"
+              material="color: #7a1616; roughness: 0.9"></a-plane>
+            <a-plane position="-1.25 2.516 5.3" rotation="-90 0 0" width="0.1" height="7.6"
+              material="color: #d4af37"></a-plane>
+            <a-plane position="1.25 2.516 5.3" rotation="-90 0 0" width="0.1" height="7.6"
+              material="color: #d4af37"></a-plane>
+
+            <a-plane position="0.2 2.515 1.2" rotation="-90 0 0" width="25.2" height="1.6"
+              material="color: #7a1616; roughness: 0.9"></a-plane>
+            <a-plane position="0.2 2.516 2.04" rotation="-90 0 0" width="25.2" height="0.08"
+              material="color: #d4af37"></a-plane>
+            <a-plane position="0.2 2.516 0.36" rotation="-90 0 0" width="25.2" height="0.08"
+              material="color: #d4af37"></a-plane>
+
+            <!-- Pedestal central de bienvenida en el vestíbulo -->
+            <a-entity id="pedestal-central" position="0 2.5 5.2">
+              <a-box position="0 0.12 0" width="2.0" height="0.24" depth="2.0"
+                material="color: #2b2420; roughness: 0.6"></a-box>
+              <a-box position="0 0.26 0" width="1.7" height="0.06" depth="1.7"
+                material="color: #d4af37; metalness: 0.6; roughness: 0.3"></a-box>
+              <a-box position="0 0.85 0" width="1.15" height="1.15" depth="1.15"
+                material="color: #e6dfd5; roughness: 0.5"></a-box>
+              <a-box position="0 1.46 0" width="1.28" height="0.08" depth="1.28"
+                material="color: #d4af37; metalness: 0.6; roughness: 0.3"></a-box>
+              <!-- Tótem pentagonal giratorio con los 5 personajes de la Mama Negra -->
+              <a-entity position="0 1.94 0" totem-personajes spin-slow></a-entity>
+              <!-- Placa frontal del pedestal -->
+              <a-entity position="0 0.88 0.59"
+                museum-plaque="title: LA MAMA NEGRA; desc: Patrimonio Cultural Inmaterial del Ecuador; width: 1.05; height: 0.55"></a-entity>
+              <a-entity position="0 0.88 -0.59" rotation="0 180 0"
+                museum-plaque="title: LATACUNGA; desc: 5 Personajes Tradicionales; width: 1.05; height: 0.55"></a-entity>
+            </a-entity>
+
+            <!-- Bancas de museo (vestíbulo + segundo piso) -->
+            <a-entity museum-bench position="-6.2 2.5 5.2" rotation="0 90 0"></a-entity>
+            <a-entity museum-bench position="6.2 2.5 5.2" rotation="0 -90 0"></a-entity>
+            <a-entity museum-bench position="-1.875 5.01 -4.8"></a-entity>
+
+            <!-- Barreras de cordón rojo frente a los 5 cuadros -->
+            <a-entity velvet-rope="width: 2.3" position="-11.4 2.5 -7.6"></a-entity>
+            <a-entity velvet-rope="width: 2.3" position="-5.22 2.5 -7.6"></a-entity>
+            <a-entity velvet-rope="width: 2.3" position="0.97 2.5 -7.6"></a-entity>
+            <a-entity velvet-rope="width: 2.3" position="7.16 2.5 -7.6"></a-entity>
+            <a-entity velvet-rope="width: 2.8" position="-1.875 5.01 -7.6"></a-entity>
+
+            <!-- Macetas decorativas -->
+            <a-entity museum-plant position="-3.6 2.5 8.6"></a-entity>
+            <a-entity museum-plant position="3.6 2.5 8.6"></a-entity>
+            <a-entity museum-plant position="-8.31 2.5 0.35"></a-entity>
+            <a-entity museum-plant position="-2.12 2.5 0.35"></a-entity>
+            <a-entity museum-plant position="4.06 2.5 0.35"></a-entity>
+            <a-entity museum-plant position="10.25 2.5 0.35"></a-entity>
+            <a-entity museum-plant position="-5.2 5.01 -8.5"></a-entity>
+            <a-entity museum-plant position="1.45 5.01 -8.5"></a-entity>
+
+            <!-- Señalización hacia el segundo piso sobre las escaleras -->
+            <a-entity position="12.4 4.85 0.2"
+              museum-plaque="title: ↑ SEGUNDO PISO; desc: Sala de Honor: La Mama Negra; width: 3.1; height: 0.72"></a-entity>
+
+            <!-- Guirnaldas festivas multicolores de Latacunga en el techo del vestíbulo -->
+            <a-entity festive-garland="width: 27; flags: 26; sag: 0.85" position="0 7.7 7.2"></a-entity>
+            <a-entity festive-garland="width: 27; flags: 26; sag: 0.85" position="0 7.7 4.4"></a-entity>
+            <a-entity festive-garland="width: 27; flags: 26; sag: 0.85" position="0 7.7 1.8"></a-entity>
+
+            <!-- DECORACIÓN COMPLETA DEL SEGUNDO PISO (MEZZANINE - SALA DE HONOR) -->
+            <!-- Alfombra roja de honor desde las escaleras hasta La Mama Negra -->
+            <a-plane position="-0.8 5.025 -5.2" rotation="-90 0 0" width="22.8" height="1.7" material="color: #7a1616; roughness: 0.9"></a-plane>
+            <a-plane position="-0.8 5.026 -6.1" rotation="-90 0 0" width="22.8" height="0.08" material="color: #d4af37"></a-plane>
+            <a-plane position="-0.8 5.026 -4.3" rotation="-90 0 0" width="22.8" height="0.08" material="color: #d4af37"></a-plane>
+            <a-plane position="-1.875 5.025 -7.1" rotation="-90 0 0" width="2.6" height="2.2" material="color: #7a1616; roughness: 0.9"></a-plane>
+
+            <!-- Vitrina 3D Izquierda: Volcán Cotopaxi nevado -->
+            <a-entity position="-9.2 5.01 -2.8" cotopaxi-display>
+              <a-entity position="0 0.52 -0.74" rotation="0 180 0"
+                museum-plaque="title: Volcán Cotopaxi; desc: Origen de la fiesta en 1742. (Clic para leer más); detail: En 1742, una gran erupción del volcán Cotopaxi puso en peligro a la ciudad de Latacunga. Los habitantes rezaron a la Virgen de la Merced pidiendo protección, y en agradecimiento por haber salvado a la ciudad nació la tradición de celebrar la Fiesta de la Mama Negra.; width: 1.25; height: 0.56"></a-entity>
+            </a-entity>
+
+            <!-- Vitrina 3D Derecha: La Ashanga tradicional -->
+            <a-entity position="5.4 5.01 -2.8" ashanga-display>
+              <a-entity position="0 0.52 -0.74" rotation="0 180 0"
+                museum-plaque="title: La Ashanga; desc: Ofrenda de comida y abundancia. (Clic para leer más); detail: La Ashanga es una gran canasta o armazón lleno de comida típica, frutas, panes, bebidas y adornos de colores que los Ashangueros cargan sobre su espalda durante el desfile. Representa la abundancia, la generosidad y el agradecimiento a la Virgen de la Merced por las cosechas y el bienestar de Latacunga.; width: 1.25; height: 0.56"></a-entity>
+            </a-entity>
+
+            <!-- Bancas y macetas adicionales en los extremos del segundo piso -->
+            <a-entity museum-bench position="-9.2 5.01 -6.9"></a-entity>
+            <a-entity museum-bench position="5.4 5.01 -6.9"></a-entity>
+            <a-entity museum-plant position="-13.2 5.01 -1.1"></a-entity>
+            <a-entity museum-plant position="9.5 5.01 -1.1"></a-entity>
+
+            <!-- Guirnaldas festivas en el techo del segundo piso -->
+            <a-entity festive-garland="width: 24; flags: 22; sag: 0.42" position="-1.875 7.82 -2.6"></a-entity>
+            <a-entity festive-garland="width: 24; flags: 22; sag: 0.42" position="-1.875 7.82 -6.8"></a-entity>
+          </a-entity>
+
           <a-entity id="trajet">
-            <a-entity class="point" mixin="point" lookat="img1" position="-12.5 3 7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img2" position="-12.5 3 3"></a-entity>
-            <a-entity class="point" waiting="NO" mixin="point" position="-11 3 0"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img7" position="-12.5 3 -3"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img8" position="-12.5 3 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img9" position="-12.5 3 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img10" position="-10.5 3 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img12" position="-10.5 3 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img11" position="-10.5 3 -3"></a-entity>
-            <a-entity class="point" waiting="NO" mixin="point" position="-11.5 3 0"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img3" position="12.5 3 7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img4" position="12.5 3 3"></a-entity>
-            <a-entity class="point" teleportation="true" mixin="point" lookat="img5" position="12.5 5.5 -3"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img6" position="12.5 5.5 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img15" position="12.5 5.5 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img14" position="5.5 5.5 -7"></a-entity>
-            <a-entity class="point" mixin="point" lookat="img13" position="-0.5 5.5 -7"></a-entity>
-            <a-entity class="point" mixin="point" waiting="NO" mixin="point" position="12.5 5.5 -3"></a-entity>
-            <a-entity class="point" mixin="point" waiting="NO" teleportation="true" position="12.5 3 3"></a-entity>
-            <a-entity class="point" mixin="point" lookat="player" position="0 3 3"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="-11.4 3 1"></a-entity>
+            <a-entity class="point" mixin="point" lookat="img1" position="-11.4 3 -5.5"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="-11.4 3 1"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="-5.2 3 1"></a-entity>
+            <a-entity class="point" mixin="point" lookat="img2" position="-5.2 3 -5.5"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="-5.2 3 1"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="1.0 3 1"></a-entity>
+            <a-entity class="point" mixin="point" lookat="img3" position="1.0 3 -5.5"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="1.0 3 1"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="7.2 3 1"></a-entity>
+            <a-entity class="point" mixin="point" lookat="img4" position="7.2 3 -5.5"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="7.2 3 1"></a-entity>
+            <a-entity class="point" teleportation="true" mixin="point" waiting="NO" position="11.5 5.5 -5"></a-entity>
+            <a-entity class="point" mixin="point" lookat="img13" position="-1.9 5.5 -5.5"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" position="11.5 5.5 -5"></a-entity>
+            <a-entity class="point" mixin="point" waiting="NO" teleportation="true" position="11.5 3 3"></a-entity>
+            <a-entity class="point" mixin="point" lookat="player" position="0 3 2.4"></a-entity>
           </a-entity>
         </a-entity>
       </a-entity>

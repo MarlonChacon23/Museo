@@ -1,6 +1,21 @@
-var speed = 0.2;
+var speed = 0.09;
 var index = 0;
 var Tux = document.querySelector('#Tux');
+
+var LOAS_POR_PERSONAJE = {
+  img1: '«¡Viva el Ángel de la Estrella, que con versos de oro a la Virgen destella!»',
+  img2: '«¡Paso al gran Rey Moro, con su capa bordada y corona de oro!»',
+  img3: '«¡Que flamee el Abanderado, con la wiphala en alto y orgullo sagrado!»',
+  img4: '«¡Firme viene el Capitán, guiando la comparsa con sable y afán!»',
+  img13: '«¡Salve a la Mama Negra de Latacunga, reina de la fe y nuestra cultura!»',
+  player: '«¡Gracias por visitar el museo! Que viva Latacunga y la Mama Negra.»'
+};
+
+function actualizarLoa(lookatId) {
+  if (Tux && Tux.components && Tux.components['loero-guide'] && LOAS_POR_PERSONAJE[lookatId]) {
+    Tux.components['loero-guide'].setLoa(LOAS_POR_PERSONAJE[lookatId]);
+  }
+}
 
 function computeangle(character, target) {
   var tp = target.object3D.position;
@@ -37,15 +52,18 @@ function movethepinguin(elements) {
       cp.y = tp.y - 0.5;
       cp.z = tp.z;
 
+      var lookatId = target.getAttribute("lookat");
+      if (lookatId) {
+        actualizarLoa(lookatId);
+      }
+
       clearInterval(myTimer);
       index++;
-      if (index < elements.length) {
-        var t = (waiting !== "NO") ? 6000 : 0;
-        setTimeout(function () { movethepinguin(points); }, t);
-      } else {
+      if (index >= elements.length) {
         index = 0;
-        animation = true;
       }
+      var t = (waiting !== "NO") ? 8000 : 0;
+      setTimeout(function () { movethepinguin(points); }, t);
     } else {
       cp.x += (dx / dist) * speed;
       cp.z += (dz / dist) * speed;

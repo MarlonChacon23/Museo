@@ -3,6 +3,10 @@ var lock = false;
 function openandclosethedoor() {
   if (!lock) {
     lock = true;
+    // Iniciar la música justo en el instante en que empiezan a abrirse las puertas
+    if (typeof playMusicFrom3 === 'function' && typeof bgAudio !== 'undefined' && bgAudio.paused) {
+      playMusicFrom3();
+    }
     var leftDoor = document.querySelector('#the-front-wall-door .left');
     var rightDoor = document.querySelector('#the-front-wall-door .right');
     if (!leftDoor || !rightDoor) {
