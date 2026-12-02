@@ -121,14 +121,18 @@ AFRAME.registerComponent('museum-plaque', {
       };
       el.classList.add('clickable');
       refreshRaycasters();
-      el.addEventListener('mouseenter', function () {
+      var onHoverIn = function () {
         if (isNearPlaque()) {
           el.object3D.scale.set(1.06, 1.06, 1.06);
         }
-      });
-      el.addEventListener('mouseleave', function () {
+      };
+      var onHoverOut = function () {
         el.object3D.scale.set(1, 1, 1);
-      });
+      };
+      el.addEventListener('mouseenter', onHoverIn);
+      el.addEventListener('mouseleave', onHoverOut);
+      el.addEventListener('raycaster-intersected', onHoverIn);
+      el.addEventListener('raycaster-intersected-cleared', onHoverOut);
       el.addEventListener('click', function () {
         if (!isNearPlaque()) return;
         var modalEl = document.querySelector('#vr-modal');
@@ -170,6 +174,7 @@ AFRAME.registerComponent('vr-modal', {
     var scene = this.el.sceneEl;
     if (scene) {
       scene.addEventListener('enter-vr', function () {
+        refreshRaycasters();
         var session = scene.renderer && scene.renderer.xr && scene.renderer.xr.getSession();
         if (!session) return;
         session.addEventListener('selectstart', function (ev) {
@@ -179,6 +184,8 @@ AFRAME.registerComponent('vr-modal', {
           var els = ctrl.components.raycaster.intersectedEls;
           if (els && els.length > 0) {
             els[0].emit('click');
+          } else if (self.isOpen) {
+            self.close();
           }
         });
       });
